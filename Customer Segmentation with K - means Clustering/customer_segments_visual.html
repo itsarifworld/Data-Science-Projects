@@ -1,0 +1,80 @@
+
+<style>
+.dot { transition: r 0.2s; cursor: pointer; }
+.dot:hover { r: 7; }
+.legend-box { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 8px 0 4px; font-size: 13px; color: var(--color-text-secondary); }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+</style>
+
+<div class="legend-box">
+  <div class="legend-item"><div class="legend-dot" style="background:#534AB7;"></div> High spenders</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1D9E75;"></div> Mid-range customers</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#D85A30;"></div> Budget shoppers</div>
+  <div class="legend-item"><div class="legend-dot" style="background:none; border:2px solid var(--color-text-secondary); width:10px; height:10px; border-radius:0;"></div> Centroid</div>
+</div>
+
+<svg width="100%" viewBox="0 0 680 380" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- Axes -->
+<line x1="60" y1="340" x2="640" y2="340" stroke="var(--color-border-primary)" stroke-width="1"/>
+<line x1="60" y1="340" x2="60" y2="20" stroke="var(--color-border-primary)" stroke-width="1"/>
+<text class="ts" x="340" y="375" text-anchor="middle">Annual income →</text>
+<text class="ts" x="22" y="180" text-anchor="middle" transform="rotate(-90,22,180)">Spending score →</text>
+
+<!-- Axis ticks -->
+<text class="ts" x="60" y="355" text-anchor="middle">Low</text>
+<text class="ts" x="350" y="355" text-anchor="middle">Mid</text>
+<text class="ts" x="635" y="355" text-anchor="middle">High</text>
+<text class="ts" x="50" y="343" text-anchor="end">Low</text>
+<text class="ts" x="50" y="180" text-anchor="end">Mid</text>
+<text class="ts" x="50" y="30" text-anchor="end">High</text>
+
+<!-- Cluster 1: High income, High spending (purple) -->
+<circle class="dot" cx="520" cy="55"  r="5" fill="#534AB7" fill-opacity="0.75"/>
+<circle class="dot" cx="555" cy="70"  r="5" fill="#534AB7" fill-opacity="0.75"/>
+<circle class="dot" cx="490" cy="45"  r="5" fill="#534AB7" fill-opacity="0.75"/>
+<circle class="dot" cx="580" cy="90"  r="5" fill="#534AB7" fill-opacity="0.75"/>
+<circle class="dot" cx="530" cy="110" r="5" fill="#534AB7" fill-opacity="0.75"/>
+<circle class="dot" cx="560" cy="40"  r="5" fill="#534AB7" fill-opacity="0.75"/>
+<circle class="dot" cx="600" cy="75"  r="5" fill="#534AB7" fill-opacity="0.75"/>
+<circle class="dot" cx="510" cy="130" r="5" fill="#534AB7" fill-opacity="0.75"/>
+<!-- Centroid 1 -->
+<rect x="547" y="77" width="14" height="14" fill="#3C3489" stroke="white" stroke-width="1.5"/>
+
+<!-- Cluster 2: Mid income, Mid spending (teal) -->
+<circle class="dot" cx="310" cy="165" r="5" fill="#1D9E75" fill-opacity="0.75"/>
+<circle class="dot" cx="340" cy="190" r="5" fill="#1D9E75" fill-opacity="0.75"/>
+<circle class="dot" cx="270" cy="180" r="5" fill="#1D9E75" fill-opacity="0.75"/>
+<circle class="dot" cx="360" cy="155" r="5" fill="#1D9E75" fill-opacity="0.75"/>
+<circle class="dot" cx="295" cy="210" r="5" fill="#1D9E75" fill-opacity="0.75"/>
+<circle class="dot" cx="325" cy="140" r="5" fill="#1D9E75" fill-opacity="0.75"/>
+<circle class="dot" cx="380" cy="200" r="5" fill="#1D9E75" fill-opacity="0.75"/>
+<circle class="dot" cx="255" cy="155" r="5" fill="#1D9E75" fill-opacity="0.75"/>
+<!-- Centroid 2 -->
+<rect x="323" y="178" width="14" height="14" fill="#0F6E56" stroke="white" stroke-width="1.5"/>
+
+<!-- Cluster 3: Low income, Low spending (coral) -->
+<circle class="dot" cx="120" cy="295" r="5" fill="#D85A30" fill-opacity="0.75"/>
+<circle class="dot" cx="150" cy="275" r="5" fill="#D85A30" fill-opacity="0.75"/>
+<circle class="dot" cx="90"  cy="310" r="5" fill="#D85A30" fill-opacity="0.75"/>
+<circle class="dot" cx="170" cy="300" r="5" fill="#D85A30" fill-opacity="0.75"/>
+<circle class="dot" cx="100" cy="280" r="5" fill="#D85A30" fill-opacity="0.75"/>
+<circle class="dot" cx="140" cy="320" r="5" fill="#D85A30" fill-opacity="0.75"/>
+<circle class="dot" cx="185" cy="260" r="5" fill="#D85A30" fill-opacity="0.75"/>
+<circle class="dot" cx="75"  cy="295" r="5" fill="#D85A30" fill-opacity="0.75"/>
+<!-- Centroid 3 -->
+<rect x="129" y="291" width="14" height="14" fill="#993C1D" stroke="white" stroke-width="1.5"/>
+
+<!-- Annotation labels -->
+<text class="ts" x="625" y="60" text-anchor="end" fill="#3C3489">High value</text>
+<text class="ts" x="625" y="74" text-anchor="end" fill="#3C3489">customers</text>
+<text class="ts" x="430" y="155" text-anchor="start" fill="#0F6E56">Loyal mid-tier</text>
+<text class="ts" x="80" y="250" text-anchor="start" fill="#993C1D">Price sensitive</text>
+
+</svg>
