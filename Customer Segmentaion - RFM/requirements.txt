@@ -1,0 +1,18 @@
+# RFM Analysis - Project Requirements
+# Install with: pip install -r requirements.txt
+#
+# ─────────────────────────────────────────────────────────────
+# LIBRARY          USED IN
+# ─────────────────────────────────────────────────────────────
+# pandas           Step 1, 2, 3, 4   → load, clean, calculate, score data
+# matplotlib       Step 5            → base plotting engine
+# seaborn          Step 5            → bar charts, heatmaps, distribution plots
+# scikit-learn     Step 3            → scale RFM values before scoring
+# squarify         Step 5            → treemap chart for segment sizes
+# ─────────────────────────────────────────────────────────────
+
+pandas>=1.5.0
+matplotlib>=3.5.0
+seaborn>=0.12.0
+scikit-learn>=1.1.0
+squarify>=0.4.3
